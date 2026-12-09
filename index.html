@@ -4,8 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>e's time capsule</title>
+  <meta
+    name="description"
+    content="Personal portfolio of Elizabeth (Liz) Shim, Mechatronics Engineering graduate from the University of Waterloo."
+  />
 
-  <!-- CSS Links -->
   <link rel="stylesheet" href="styles/nav-styles.css" />
   <link rel="stylesheet" href="styles/footer-styles.css" />
   <link rel="stylesheet" href="styles/styles.css" />
@@ -13,20 +16,27 @@
 </head>
 
 <body>
-  <!-- Navbar loaded dynamically -->
-  <!-- <div id="nav-container"></div> -->
-
-  <nav>
-    <div class="logo">
-      <a href="index.html">
-        <img src="etc/etc-white.png" alt="Logo" />
-      </a>
-    </div>
-    <div>
-      <a href="index.html#projects">projects</a>
-      <a href="index.html#experience">co-op experience</a>
-      <a href="index.html#about">about me</a>
-      <a href="2025 Resume - Test Integration.pdf" target="_blank">resume</a>
+  <nav class="site-nav" aria-label="Main navigation">
+    <div class="nav-inner">
+      <div class="logo">
+        <a href="index.html" aria-label="Home">
+          <img src="etc/etc-white.png" alt="e's time capsule logo" />
+        </a>
+      </div>
+      <div class="nav-links">
+        <a href="#projects">projects</a>
+        <a href="#experience">co-op experience</a>
+        <a href="#about">about me</a>
+        <a href="#contact">contact</a>
+        <a
+          class="nav-resume"
+          href="2025 Resume - Test Integration.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          resume
+        </a>
+      </div>
     </div>
   </nav>
 
@@ -34,337 +44,342 @@
     <div class="welcome-content">
       <div class="welcome-text">
         <h1>hello!</h1>
-        <p>i'm liz, welcome to my personal website ☺</p>
+        <p class="welcome-lead">i'm liz, welcome to my personal website ☺</p>
+        <p class="welcome-sub">
+          Building real-time systems across controls, embedded firmware, and mechanical design.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#projects">Explore Projects</a>
+          <a class="btn btn-secondary" href="#experience">Co-op Experience</a>
+          <a
+            class="btn btn-secondary"
+            href="2025 Resume - Test Integration.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            View Resume
+          </a>
+        </div>
       </div>
       <div class="welcome-image">
-        <img src="etc/my-melody.png" alt="my melody photo" />
+        <img
+          src="etc/my-melody.png"
+          alt="My Melody illustration"
+          width="651"
+          height="326"
+        />
       </div>
     </div>
   </header>
 
-  <div class="container">
+  <main class="container">
     <!-- Projects Section -->
     <section id="projects" class="section">
-      <h2>Projects</h2>
-      <div class="filter-buttons">
-        <button class="filter-btn" data-filter="all">All</button>
-        <button class="filter-btn" data-filter="embedded">Embedded</button>
-        <button class="filter-btn" data-filter="mechanical">Mechanical</button>
-        <button class="filter-btn" data-filter="software">Software</button>
+      <div class="section-header">
+        <h2>Projects</h2>
+        <p class="section-subtitle">
+          Selected engineering projects combining embedded firmware, sensing, and control systems.
+        </p>
       </div>
+
+      <div class="filter-buttons" id="filterButtons" role="group" aria-label="Filter projects by category" hidden>
+        <button type="button" class="filter-btn active" data-filter="all">All</button>
+        <button type="button" class="filter-btn" data-filter="embedded">Embedded</button>
+        <button type="button" class="filter-btn" data-filter="mechanical">Mechanical</button>
+        <button type="button" class="filter-btn" data-filter="software">Software</button>
+      </div>
+
       <div class="grid" id="projectGrid">
-        <div class="project" data-type="embedded">
+        <article class="project" data-type="embedded">
           <a href="projects/capstone.html">
-            <img src="projects/images/capstone/trailer+boat.JPG" alt="Capstone" />
+            <div class="project-media">
+              <img
+                src="projects/images/capstone/trailer+boat.JPG"
+                alt="ENV-ISION autonomous boat and trailer prototype"
+                width="2560"
+                height="1250"
+              />
+            </div>
             <div class="project-description">
+              <span class="project-tag">Embedded &amp; Controls</span>
               <h3>ENV-ISION</h3>
-              <p>Autonomous trailering system with AprilTag vision and embedded control.</p>
+              <p>Autonomous boat trailering system with AprilTag vision, feed-forward trajectory planning, and PID control.</p>
+              <span class="project-cta">Read more about the project →</span>
             </div>
           </a>
-        </div>
+        </article>
 
-        <div class="project" data-type="embedded">
+        <article class="project" data-type="embedded">
           <a href="projects/mte380.html">
-            <img src="projects/images/mte380/380.png" alt="MTE 380" />
+            <div class="project-media project-media-contain">
+              <img
+                src="projects/images/mte380/380.png"
+                alt="MTE 380 autonomous line following robot"
+                width="1311"
+                height="890"
+              />
+            </div>
             <div class="project-description">
-              <h3>AUTONOMOUS CAR</h3>
-              <p>STM32-controlled robot using PID logic, IR/RGB sensors, and real-time feedback.</p>
+              <span class="project-tag">Embedded &amp; Controls</span>
+              <h3>Autonomous Line Following Robot</h3>
+              <p>STM32-controlled robot using PID steering, RGB/IR sensors, and state-machine logic for autonomous retrieval.</p>
+              <span class="project-cta">Read more about the project →</span>
             </div>
           </a>
-        </div>
+        </article>
 
-        <!-- <div class="project" data-type="embedded">
+        <!-- Additional projects can be uncommented once images are added:
+        <article class="project" data-type="embedded">
           <a href="projects/limit-switch.html">
-            <img src="images/limit-switch.jpg" alt="Limit Switch Project" />
+            <div class="project-media">
+              <img src="projects/images/mte325/axis.png" alt="2 Axis Limit Switch" />
+            </div>
             <div class="project-description">
-              <h3>2 AXIS LIMIT SWITCH</h3>
-              <p>STM32 ADC and GPIO project controlling motors with polling interrupts.</p>
+              <span class="project-tag">Embedded</span>
+              <h3>2 Axis Limit Switch</h3>
+              <p>STM32 ADC and GPIO project controlling motors with interrupt-driven limit switches.</p>
+              <span class="project-cta">Read more about the project →</span>
             </div>
           </a>
-        </div>
+        </article>
+        -->
+      </div>
 
-        <div class="project" data-type="embedded">
-          <a href="projects/glcd-game.html">
-            <img src="images/glcd-game.jpg" alt="GLCD Game" />
-            <div class="project-description">
-              <h3>GLCD GAME</h3>
-              <p>GLCD library game project using threading, mutexes, and joystick inputs.</p>
-            </div>
-          </a>
-        </div>
-
-        <div class="project" data-type="embedded">
-          <a href="projects/robot-car.html">
-            <img src="images/robot-car.jpg" alt="Robot Car" />
-            <div class="project-description">
-              <h3>ROBOT CAR</h3>
-              <p>Line-following car project using C programming and hexadecimal instructions.</p>
-            </div>
-          </a>
-        </div>
-
-        <div class="project" data-type="mechanical">
-          <a href="projects/conveyor.html">
-            <img src="images/conveyor-belt.jpg" alt="Conveyor Belt" />
-            <div class="project-description">
-              <h3>CONVEYOR SYSTEM</h3>
-              <p>Vention CAD and AutoCAD design for a motorized conveyor belt system.</p>
-            </div>
-          </a>
-        </div>
-
-        <div class="project" data-type="mechanical">
-          <a href="projects/phone-stand.html">
-            <img src="images/phone-stand.jpg" alt="Phone Stand" />
-            <div class="project-description">
-              <h3>PHONE STAND</h3>
-              <p>3D printed SolidWorks design, optimized for tolerances and center of gravity.</p>
-            </div>
-          </a>
-        </div>
-
-        <div class="project" data-type="software">
-          <a href="projects/discord-bot.html">
-            <img src="images/discord-bot.jpg" alt="Discord Bot" />
-            <div class="project-description">
-              <h3>DISCORD BOT</h3>
-              <p>yuh</p>
-            </div>
-          </a>
-        </div> -->
+      <div class="projects-empty" id="projectsEmpty" hidden>
+        No projects in this category yet.
       </div>
     </section>
 
     <!-- Co-op Experience Section -->
     <section id="experience" class="section">
-      <h2>Co-op Experience</h2>
-      <div class="carousel-wrapper">
-        <div class="carousel-track" id="carouselTrack"></div>
-        <div class="carousel-controls">
-          <span class="carousel-arrow" id="prevArrow">←</span>
-          <span class="carousel-arrow" id="nextArrow">→</span>
+      <div class="section-header">
+        <h2>Co-op Experience</h2>
+        <p class="section-subtitle">
+          Six internships spanning R&amp;D hardware, robotics, mechanical design, and full-stack software.
+        </p>
+      </div>
+
+      <div
+        class="carousel-wrapper"
+        id="experienceCarousel"
+        tabindex="0"
+        role="region"
+        aria-roledescription="carousel"
+        aria-label="Co-op work experience"
+      >
+        <div class="carousel-viewport">
+          <div class="carousel-track" id="carouselTrack"></div>
         </div>
-        <div class="carousel-dots" id="carouselDots"></div>
+
+        <div class="carousel-nav-bar">
+          <button
+            type="button"
+            class="carousel-arrow"
+            id="prevArrow"
+            aria-label="Previous experience"
+          >
+            ←
+          </button>
+          <div class="carousel-dots" id="carouselDots"></div>
+          <button
+            type="button"
+            class="carousel-arrow"
+            id="nextArrow"
+            aria-label="Next experience"
+          >
+            →
+          </button>
+        </div>
+
+        <div class="carousel-status" id="carouselStatus" aria-live="polite"></div>
       </div>
     </section>
 
     <!-- About Me Section -->
-    <!-- <section id="about" class="section">
-      <h2>About Me</h2>
-      <p>
-        I’m an engineering student interested in software, hardware, and
-        solving real-world problems. I enjoy working on personal and
-        collaborative projects in my free time!
-      </p>
-    </section> -->
-
     <section id="about" class="section">
-      <h2>About Me</h2>
-      <p>
-        I’m a mechatronics engineering graduate with experience in controls, embedded systems, and mechanical design. I enjoy building intelligent, real-time systems that bring together software and hardware to solve practical problems.
-      </p>
-      <p>
-        My work includes developing control algorithms for autonomous vehicles, building dynamic projection systems, and integrating sensors, vision, and feedback in robotic platforms. I’ve worked in fast-paced R&D environments where collaboration, adaptability, and hands-on iteration were key.
-      </p>
-      <p>
-        I’m driven by curiosity and enjoy learning new concepts, whether that’s through technical work or creative projects. Outside of engineering, I explore filmmaking and music production—creative outlets that influence how I think about systems, storytelling, and design.
-      </p>
-    
-      <ul style="margin-top: 1em; line-height: 1.6;">
-        <li><strong>Graduated:</strong> University of Waterloo, 2025</li>
-        <li><strong>Degree:</strong> BASc in Mechatronics Engineering</li>
-        <li><strong>GPA:</strong> 3.7 / 4.0</li>
-        <!-- <li><strong>Relevant courses:</strong> <a href="https://ucalendar.uwaterloo.ca/2223/COURSE/course-MTE.html" target="_blank">Mechatronics Curriculum</a></li> -->
-        <li><strong>Technical electives:</strong> Fundamentals of Computational Intelligence, Engineering Biomechanics, Interface Design, Cognitive Ergonomics, Autonomous Mobile Robots, Control Applications</li>
-      </ul>
-    </section>
-    
+      <div class="section-header">
+        <h2>About Me</h2>
+      </div>
 
-    <!-- Contact Form Section -->
-    <section id="contact" class="section">
-      <div style="max-width: 550px; margin: 0 auto; padding: 2em; border: 2px solid #dfb1bc; border-radius: 12px; background-color: #fff0f5;">
-        <h2 style="text-align: center; margin-top: 0;">Contact Me</h2>
-        <form action="https://formspree.io/f/yourformid" method="POST" style="display: flex; flex-direction: column; gap: 1em;">
-          <div>
-            <label for="name" style="display: block; margin-bottom: 0.2em;">Name</label>
-            <input type="text" id="name" name="name" placeholder="Your Name" required style="width: 100%; padding: 0.5em; border-radius: 6px; border: 1px solid #ccc;" />
+      <div class="about-grid">
+        <div class="about-bio">
+          <p>
+            I'm a mechatronics engineering graduate with experience in controls, embedded systems, and mechanical design. I enjoy building intelligent, real-time systems that bring together software and hardware to solve practical problems.
+          </p>
+          <p>
+            My work includes developing control algorithms for autonomous vehicles, building dynamic projection systems, and integrating sensors, vision, and feedback in robotic platforms. I've worked in fast-paced R&amp;D environments where collaboration, adaptability, and hands-on iteration were key.
+          </p>
+          <p>
+            I'm driven by curiosity and enjoy learning new concepts, whether that's through technical work or creative projects. Outside of engineering, I explore filmmaking and music production—creative outlets that influence how I think about systems, storytelling, and design.
+          </p>
+        </div>
+
+        <aside class="about-card" aria-label="Education summary">
+          <h3>Education</h3>
+          <ul class="fact-list">
+            <li>
+              <span class="fact-label">School</span>
+              <span class="fact-value">University of Waterloo</span>
+            </li>
+            <li>
+              <span class="fact-label">Graduated</span>
+              <span class="fact-value">2025</span>
+            </li>
+            <li>
+              <span class="fact-label">Degree</span>
+              <span class="fact-value">BASc Mechatronics Engineering</span>
+            </li>
+            <li>
+              <span class="fact-label">GPA</span>
+              <span class="fact-value">3.7 / 4.0</span>
+            </li>
+          </ul>
+
+          <p class="electives-heading">Technical Electives</p>
+          <div class="tag-list">
+            <span>Computational Intelligence</span>
+            <span>Engineering Biomechanics</span>
+            <span>Interface Design</span>
+            <span>Cognitive Ergonomics</span>
+            <span>Autonomous Mobile Robots</span>
+            <span>Control Applications</span>
           </div>
-          <div>
-            <label for="email" style="display: block; margin-bottom: 0.2em;">Email</label>
-            <input type="email" id="email" name="email" placeholder="Your Email" required style="width: 100%; padding: 0.5em; border-radius: 6px; border: 1px solid #ccc;" />
-          </div>
-          <div>
-            <label for="message" style="display: block; margin-bottom: 0.2em;">Message</label>
-            <textarea id="message" name="message" placeholder="Your Message" rows="5" required style="width: 100%; padding: 0.5em; border-radius: 6px; border: 1px solid #ccc;"></textarea>
-          </div>
-          <button type="submit" style="padding: 0.7em; background: #dfb1bc; color: white; border: none; border-radius: 6px; font-weight: bold; cursor: pointer;">
-            Send
-          </button>
-        </form>
+        </aside>
       </div>
     </section>
-  </div>
 
-  <!-- Footer loaded dynamically -->
-  <!-- <div id="footer-container"></div> -->
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+      <div class="contact-card">
+        <h2>Get in Touch</h2>
+        <p>
+          please reach out if you want to connect!
+        </p>
+        <div class="contact-actions">
+          <a class="btn btn-primary" href="mailto:elizabethshim02@gmail.com">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z" />
+            </svg>
+            Email Me
+          </a>
+          <button
+            type="button"
+            class="btn btn-secondary"
+            id="copyEmailBtn"
+            data-email="elizabethshim02@gmail.com"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+            </svg>
+            Copy Email
+          </button>
+          <a
+            class="btn btn-secondary"
+            href="https://linkedin.com/in/elizabeth-shim"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M4.98 3.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM3 9h4v12H3V9zm7 0h3.83v1.64h.05c.53-1.01 1.84-2.08 3.79-2.08 4.05 0 4.8 2.67 4.8 6.13V21h-4v-5.58c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94V21h-4V9z" />
+            </svg>
+            LinkedIn
+          </a>
+          <a
+            class="btn btn-secondary"
+            href="https://github.com/tteokk"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.04 11.04 0 0 1 5.78 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z" />
+            </svg>
+            GitHub
+          </a>
+        </div>
+        <div class="copy-feedback" id="copyFeedback" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
 
-  <!-- <footer>
-    <div class="socials">
-      <a href="https://github.com/tteokk" target="_blank" aria-label="GitHub">
-        <img src="https://cdn-icons-png.flaticon.com/512/25/25231.png" alt="GitHub" />
-      </a>
-      <a href="https://linkedin.com/in/elizabeth-shim" target="_blank" aria-label="LinkedIn">
-        <img src="https://cdn-icons-png.flaticon.com/512/174/174857.png" alt="LinkedIn" />
-      </a>
-      <a href="mailto:elizabethshim02@gmail.com" target="_blank" aria-label="Email Me">
-        <img src="https://cdn-icons-png.flaticon.com/512/561/561127.png" alt="Email" />
-      </a>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-socials">
+        <a href="https://github.com/tteokk" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.04 11.04 0 0 1 5.78 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z" />
+          </svg>
+        </a>
+        <a href="https://linkedin.com/in/elizabeth-shim" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4.98 3.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM3 9h4v12H3V9zm7 0h3.83v1.64h.05c.53-1.01 1.84-2.08 3.79-2.08 4.05 0 4.8 2.67 4.8 6.13V21h-4v-5.58c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94V21h-4V9z" />
+          </svg>
+        </a>
+        <a href="mailto:elizabethshim02@gmail.com" aria-label="Email Elizabeth Shim">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z" />
+          </svg>
+        </a>
+      </div>
+      <p class="footer-copy">© 2026 elixshim</p>
     </div>
-    <div class="footer-bottom">© 2025 elixshim</div>
-  </footer> -->
-  <!-- <footer class="footer-minimal">
-    © 2025 elixshim
-  </footer> -->
+  </footer>
 
-  <div style="text-align: center; padding: 1em 1em 1em; background-color: #0d0f14; color: white;">
-    © 2025 elixshim
-  </div>
-  
-  
-  <!-- Scripts -->
   <script src="carousel.js"></script>
   <script>
-    const filterButtons = document.querySelectorAll(".filter-btn");
-    const projects = document.querySelectorAll("#projectGrid .project");
-  
-    filterButtons.forEach(button => {
-      button.addEventListener("click", () => {
-        const filter = button.getAttribute("data-filter");
-  
-        // Highlight the currently clicked button
-        filterButtons.forEach(btn => btn.classList.remove("active"));
-        button.classList.add("active");
-  
-        // Filter the project cards
-        projects.forEach(project => {
-          const type = project.getAttribute("data-type");
-          if (filter === "all" || type === filter) {
-            project.style.display = "block";
-          } else {
-            project.style.display = "none";
+    // Project category filtering (auto-shows filter bar when multiple categories are present)
+    (function initProjectFilters() {
+      const filterBar = document.getElementById("filterButtons");
+      const filterButtons = document.querySelectorAll(".filter-btn");
+      const projects = Array.from(document.querySelectorAll("#projectGrid .project"));
+      const emptyState = document.getElementById("projectsEmpty");
+
+      const categories = new Set(projects.map(p => p.dataset.type));
+      if (categories.size > 1 && filterBar) {
+        filterBar.hidden = false;
+      }
+
+      filterButtons.forEach(button => {
+        button.addEventListener("click", () => {
+          const filter = button.dataset.filter;
+          filterButtons.forEach(btn => btn.classList.remove("active"));
+          button.classList.add("active");
+
+          let visibleCount = 0;
+          projects.forEach(project => {
+            const matches = filter === "all" || project.dataset.type === filter;
+            project.style.display = matches ? "" : "none";
+            if (matches) visibleCount++;
+          });
+
+          if (emptyState) {
+            emptyState.hidden = visibleCount > 0;
           }
         });
       });
-    });
-  </script>
+    })();
 
-  <script>
-    // Load Navbar and Footer
-    // fetch("../reusable/nav.html")
-    //   .then(response => response.text())
-    //   .then(data => {
-    //     document.getElementById("nav-container").innerHTML = data;
-    //   });
+    // Copy email helper
+    (function initCopyEmail() {
+      const copyBtn = document.getElementById("copyEmailBtn");
+      const feedback = document.getElementById("copyFeedback");
+      if (!copyBtn || !feedback) return;
 
-    // fetch("../reusable/footer.html")
-    //   .then(response => response.text())
-    //   .then(data => {
-    //     document.getElementById("footer-container").innerHTML = data;
-    //   });
-
-    // Carousel functionality
-    const data = carouselData;
-
-    const track = document.getElementById("carouselTrack");
-    const dots = document.getElementById("carouselDots");
-    const prev = document.getElementById("prevArrow");
-    const next = document.getElementById("nextArrow");
-    let index = 0;
-
-    function createItem(entry) {
-      const div = document.createElement("div");
-      div.className = "carousel-item";
-      div.innerHTML = `
-        <img src="${entry.logo}" alt="${entry.title}" />
-        <h3>${entry.title}</h3>
-        <p>${entry.role}</p>
-        <p>${entry.desc}</p>
-        <p><strong>Skills: </strong>${entry.skills}</p>
-      `;
-      return div;
-    }
-
-    function renderCarousel() {
-      const clonesBefore = data.slice(-1);
-      const clonesAfter = data.slice(0, 1);
-      const fullList = [...clonesBefore, ...data, ...clonesAfter];
-
-      fullList.forEach((itemData, i) => {
-        const el = createItem(itemData);
-        track.appendChild(el);
+      let resetTimer = null;
+      copyBtn.addEventListener("click", async () => {
+        const email = copyBtn.dataset.email;
+        try {
+          await navigator.clipboard.writeText(email);
+          feedback.textContent = `Copied ${email} to clipboard`;
+        } catch {
+          feedback.textContent = email;
+        }
+        clearTimeout(resetTimer);
+        resetTimer = setTimeout(() => {
+          feedback.textContent = "";
+        }, 3000);
       });
-
-      dots.innerHTML = "";
-      data.forEach((_, i) => {
-        const dot = document.createElement("div");
-        dot.classList.add("carousel-dot");
-        if (i === index) dot.classList.add("active");
-        dot.addEventListener("click", () => {
-          index = i;
-          updateCarousel();
-        });
-        dots.appendChild(dot);
-      });
-
-      requestAnimationFrame(() => {
-        updateCarousel(true); // Initial positioning
-      });
-    }
-
-    function updateCarousel(skipAnim = false) {
-      const items = document.querySelectorAll(".carousel-item");
-      const itemWidth = items[0].offsetWidth;
-
-      if (!skipAnim) {
-        track.style.transition = "transform 0.5s ease";
-      } else {
-        track.style.transition = "none";
-      }
-
-      const offset = (index + 1) * itemWidth - itemWidth;
-      track.style.transform = `translateX(-${offset}px)`;
-
-      items.forEach((el, i) => {
-        el.classList.remove("active");
-        if (i === index + 1) el.classList.add("active");
-      });
-
-      const dotsArr = Array.from(dots.children);
-      dotsArr.forEach((dot, i) => {
-        dot.classList.toggle("active", i === index);
-      });
-    }
-
-    function moveNext() {
-      index++;
-      if (index >= data.length) {
-        index = 0;
-      }
-      updateCarousel();
-    }
-
-    function movePrev() {
-      index--;
-      if (index < 0) {
-        index = data.length - 1;
-      }
-      updateCarousel();
-    }
-
-    next.addEventListener("click", moveNext);
-    prev.addEventListener("click", movePrev);
-
-    renderCarousel();
+    })();
   </script>
 </body>
 </html>

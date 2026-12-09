@@ -2,242 +2,165 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MTE 380: Autonomous Line Following Robot</title>
+
   <link rel="stylesheet" href="../styles/nav-styles.css" />
   <link rel="stylesheet" href="../styles/footer-styles.css" />
   <link rel="stylesheet" href="../styles/project-styles.css" />
-  <link rel="icon" type="image/svg+xml" href="etc/etc.svg" />
-  <!-- <style>
-    body { margin: 0; font-family: Arial, sans-serif; background-color: #fff; color: #333; }
-    header, footer { padding: 1em; text-align: center; }
-    nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 1em;
-      background: #d498a8;
-      color: white;
-    }
-    nav a {
-      color: white;
-      margin: 0 1em;
-      text-decoration: none;
-    }
-    nav .logo {
-      display: flex;
-      align-items: center;
-    }
-    nav .logo img {
-      height: 40px;
-      margin-right: 0.5em;
-    }
-    .content {
-      padding: 2em 1em;
-      max-width: 800px;
-      margin: auto;
-    }
-    .breadcrumb {
-      margin-bottom: 1em;
-      font-size: 0.9em;
-    }
-    .breadcrumb a {
-      color: #d498a8;
-      text-decoration: none;
-    }
-    .highlight-box {
-      border: 2px solid #dfb1bc;
-      background-color: #fff0f5;
-      border-radius: 8px;
-      padding: 1em;
-    }
-    .scroll-top {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      font-size: 1.5em;
-      text-decoration: none;
-      color: #d498a8;
-      background-color: white;
-      border: 2px solid #d498a8;
-      width: 40px;
-      height: 40px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.3s ease;
-      z-index: 1000;
-    }
-    .scroll-top.show {
-      opacity: 1;
-      pointer-events: auto;
-    }
-    footer {
-      background-color: #0d0f14;
-      color: white;
-      padding: 2em 1em;
-    }
-    .socials {
-      margin-top: 1em;
-      display: flex;
-      justify-content: center;
-      gap: 1em;
-    }
-    .icon {
-      width: 24px;
-      height: 24px;
-    }
-  </style> -->
+  <link rel="icon" type="image/png" href="../etc/heart.png" />
 </head>
-<body>
-<a class="scroll-top" href="#top" id="scrollTop" title="Back to top">↑</a>
 
-<!-- <nav>
-  <div class="logo">
-    <img src="../etc/etc-removebg-preview.png" alt="Logo" />
-  </div>
-  <div>
-    <a href="index.html#projects">projects</a>
-    <a href="2025 resume.pdf" target="_blank">resume</a>
-  </div>
-</nav> -->
+<body id="top">
+  <button
+    type="button"
+    class="scroll-top"
+    id="scrollTop"
+    title="Back to top"
+    aria-label="Back to top"
+  >
+    ↑
+  </button>
 
-<!-- <div id="nav-container"></div> -->
+  <nav class="site-nav" aria-label="Main navigation">
+    <div class="nav-inner">
+      <div class="logo">
+        <a href="../index.html" aria-label="Home">
+          <img src="../etc/etc-white.png" alt="e's time capsule logo" />
+        </a>
+      </div>
+      <div class="nav-links">
+        <a href="../index.html#projects">projects</a>
+        <a href="../index.html#experience">co-op experience</a>
+        <a href="../index.html#about">about me</a>
+        <a href="../index.html#contact">contact</a>
+        <a
+          class="nav-resume"
+          href="../2025 Resume - Test Integration.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          resume
+        </a>
+      </div>
+    </div>
+  </nav>
 
-<nav>
-  <div class="logo">
-    <a href="/index.html">
-      <img src="../etc/etc-white.png" alt="Logo" />
-    </a>
-  </div>
-  <div>
-    <a href="/index.html#projects">projects</a>
-    <a href="/index.html#experience">co-op experience</a>
-    <a href="/index.html#about">about me</a>
-    <a href="../2025 resume controls.pdf" target="_blank">resume</a>
-  </div>
-</nav>
+  <main class="content">
+    <div class="breadcrumb">
+      <a href="../index.html#projects">← Back to Projects</a>
+    </div>
 
-<div class="content">
-  <div class="breadcrumb">
-    <a href="/index.html#projects">← Back to Projects</a>
-  </div>
+    <header class="project-header">
+      <span class="project-category">MTE 380 · Embedded &amp; Controls</span>
+      <h1>Autonomous Line Following Robot</h1>
+      <p class="project-summary">
+        In our MTE 380 project, we designed and built a two-wheeled autonomous robot capable of navigating a line-following course, detecting and retrieving a Lego figure, and delivering it to a safe zone. Built around an STM32 Nucleo-64 microcontroller, the robot was optimized for real-time control, task accuracy, and robustness to surface noise. My focus was on embedded firmware development and PID control implementation.
+      </p>
+    </header>
 
-  <h1>MTE 380: Autonomous Line Following Robot</h1>
-  <p>
-    In our MTE 380 project, we designed and built a two-wheeled autonomous robot capable of navigating a line-following course, detecting and retrieving a Lego figure, and delivering it to a safe zone. The robot was built around an STM32 Nucleo-64 microcontroller and optimized for real-time control, task accuracy, and robustness to surface noise. My focus was on embedded firmware development and PID control implementation.
-  </p>
+    <img
+      src="images/mte380/380_1.png"
+      alt="MTE 380 autonomous line following robot"
+      class="main-image"
+    />
 
-  <img src="images/mte380/380_1.png" alt="Robot Photo" style="width: 100%; border-radius: 8px; margin: 2em 0;"/>
+    <h2>🤖 Project Overview</h2>
+    <div class="results-grid">
+      <div class="result-stat">
+        <strong>📐 8 × 8 × 8 in</strong>
+        <span>Compact autonomous footprint</span>
+      </div>
+      <div class="result-stat">
+        <strong>🎛️ STM32F401</strong>
+        <span>Nucleo-64 real-time MCU</span>
+      </div>
+      <div class="result-stat">
+        <strong>⚡ ~25 ms</strong>
+        <span>Sensor-to-control loop time</span>
+      </div>
+      <div class="result-stat">
+        <strong>🧭 PID Control</strong>
+        <span>RGB &amp; IR sensor feedback</span>
+      </div>
+    </div>
 
-  <h2>Project Overview</h2>
-  <ul>
-    <li>Designed to fit within 8x8x8 inches and operate fully autonomously with no cameras allowed.</li>
-    <li>Used STM32F401 Nucleo-64 for real-time motor and sensor control with PWM and ADC integration.</li>
-    <li>Implemented a PID controller for dynamic steering and course correction based on RGB sensor feedback.</li>
-    <li>State machine logic allowed seamless transitions between line-following, object detection, pickup, and return routines.</li>
-  </ul>
-
-  <h2>Breakdown by Discipline</h2>
-
-  <h3>⚙️ Mechanical</h3>
-  <p>3D printed chassis and servo-driven mechanical arm. Emphasized low center of gravity and compact, modular stacking for stability and weight reduction.</p>
-
-  <h3>🔌 Electrical</h3>
-  <p>Integrated three RGB sensors for line and zone detection, an IR sensor for figure pickup, LiPo power supply, motor drivers, and robust I/O pin mapping on the STM32 board.</p>
-
-  <div class="highlight-box">
-    <h3>💻 Embedded Systems (My Focus)</h3>
     <ul>
-      <li>Programmed the STM32 microcontroller using C to control PWM motor outputs and ADC sensor inputs.</li>
-      <li>Developed a real-time polling loop and optimized sensor reading speed for consistent feedback.</li>
-      <li>Implemented UART debugging tools to verify sensor stability, PWM timing, and task sequencing.</li>
-      <li>Designed a reliable state machine architecture to manage task execution autonomously.</li>
+      <li>Designed to fit within an 8 × 8 × 8 inch footprint and operate fully autonomously with no cameras allowed.</li>
+      <li>Built on an STM32F401 Nucleo-64 for real-time motor and sensor control with PWM and ADC integration.</li>
+      <li>Implemented a PID controller for dynamic steering and course correction based on RGB sensor feedback.</li>
+      <li>Used state-machine logic to transition cleanly between line-following, object detection, pickup, and return routines.</li>
     </ul>
-  </div>
 
-  <div class="highlight-box" style="margin-top: 1em;">
-    <h3>🧠 Controls (My Focus)</h3>
-    <ul>
-      <li>Designed and tuned PID controllers to minimize oscillations and track the line reliably even over uneven surfaces.</li>
-      <!-- <li>Prioritized heading (yaw) control first to stabilize robot alignment, then layered position (x, y) corrections.</li> -->
-      <li>Switched from bang-bang to PID strategy after field testing showed improved reliability and reduced overshoot.</li>
-      <li>Focused on minimizing sensor-processing loop times to ~25ms for better real-time control response.</li>
-    </ul>
-  </div>
+    <h2>🔧 Breakdown by Discipline</h2>
 
-  <!-- <h2>System Diagram</h2>
-  <img src="mte380/system-flow.png" alt="System Diagram" style="width: 100%; border-radius: 8px; margin-bottom: 1em;"/> -->
+    <div class="highlight-box">
+      <h3>💻 Embedded Systems (My Focus)</h3>
+      <ul>
+        <li>Programmed the STM32 microcontroller in C to control PWM motor outputs and ADC sensor inputs.</li>
+        <li>Developed a real-time polling loop and optimized sensor reading speed for consistent feedback.</li>
+        <li>Implemented UART debugging tools to verify sensor stability, PWM timing, and task sequencing.</li>
+        <li>Designed a reliable state-machine architecture to manage autonomous task execution end-to-end.</li>
+      </ul>
+    </div>
 
-  <!-- <h2>Testing and Results</h2>
-  <ul>
-    <li>✅ Line following and figure pickup completed successfully in 66% of test runs before competition day.</li>
-    <li>📉 Final PID tuning achieved stable tracking with minimal deviation on sharp turns.</li>
-    <li>🧪 UART debug outputs verified ADC sensor consistency and PWM motor control accuracy.</li>
-    <li>📦 Gripper task triggers were timed precisely to achieve object pickup/drop-off within target zones.</li>
-  </ul> -->
+    <div class="highlight-box">
+      <h3>🧠 Controls (My Focus)</h3>
+      <ul>
+        <li>Designed and tuned PID controllers to minimize oscillations and track the line reliably over uneven surfaces.</li>
+        <li>Switched from a bang-bang strategy to PID after field testing demonstrated higher reliability and reduced overshoot.</li>
+        <li>Optimized sensor-processing loop times down to ~25 ms for responsive real-time control.</li>
+      </ul>
+    </div>
 
-  <!-- <h2>Demo Video</h2>
-  <video controls width="100%">
-    <source src="mte380/line-following-demo.mp4" type="video/mp4">
-    Your browser does not support the video tag.
-  </video> -->
+    <h3>⚙️ Mechanical</h3>
+    <p>3D-printed chassis and servo-driven mechanical arm designed for a low center of gravity, compact modular stacking, stability, and reduced weight.</p>
 
-  <h2>Gallery</h2>
-  <div style="display: flex; gap: 1em; flex-wrap: wrap;">
-    <!-- <img src="images/mte380/380_3.png" alt="Robot chassis" style="width: 48%; border-radius: 8px;"/> -->
-    <img src="images/mte380/IMG_0035_cropped.jpg" alt="Car" style="width: 48%; border-radius: 8px;"/>
-  </div>
-</div>
+    <h3>🔌 Electrical</h3>
+    <p>Integrated three RGB sensors for line and zone detection, an IR sensor for figure pickup, a LiPo power supply, motor drivers, and structured I/O pin mapping on the STM32 board.</p>
 
-<!-- <div id="footer-container"></div> -->
+    <h2>📸 Gallery</h2>
+    <div class="gallery">
+      <img src="images/mte380/IMG_0035_cropped.jpg" alt="Completed autonomous robot prototype" loading="lazy" />
+    </div>
 
-<div style="text-align: center; padding: 1em 1em 1em; background-color: #0d0f14; color: white;">
-  © 2025 elixshim
-</div>
+    <nav class="project-pager" aria-label="Project navigation">
+      <a href="capstone.html">← Previous: ENV-ISION Capstone</a>
+      <a href="../index.html#projects">All Projects →</a>
+    </nav>
+  </main>
 
-<script>
-  // Scroll-to-top visibility
-  const scrollBtn = document.getElementById('scrollTop');
-  window.addEventListener('scroll', () => {
-    scrollBtn.classList.toggle('show', window.scrollY > 100);
-  });
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-socials">
+        <a href="https://github.com/tteokk" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.04 11.04 0 0 1 5.78 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z" />
+          </svg>
+        </a>
+        <a href="https://linkedin.com/in/elizabeth-shim" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4.98 3.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM3 9h4v12H3V9zm7 0h3.83v1.64h.05c.53-1.01 1.84-2.08 3.79-2.08 4.05 0 4.8 2.67 4.8 6.13V21h-4v-5.58c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94V21h-4V9z" />
+          </svg>
+        </a>
+        <a href="mailto:elizabethshim02@gmail.com" aria-label="Email Elizabeth Shim">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z" />
+          </svg>
+        </a>
+      </div>
+      <p class="footer-copy">© 2026 elixshim</p>
+    </div>
+  </footer>
 
-  // Load navbar
-  fetch("../reusable/nav.html")
-    .then(res => res.text())
-    .then(data => {
-      document.getElementById("nav-container").innerHTML = data;
+  <script>
+    const scrollBtn = document.getElementById("scrollTop");
+    window.addEventListener("scroll", () => {
+      scrollBtn.classList.toggle("show", window.scrollY > 200);
+    }, { passive: true });
+    scrollBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
     });
-
-  // Load footer
-  fetch("../reusable/footer.html")
-    .then(res => res.text())
-    .then(data => {
-      document.getElementById("footer-container").innerHTML = data;
-    });
-
-  // Load project sidebar
-  fetch("project-sidebar.html")
-    .then(res => res.text())
-    .then(data => {
-      document.getElementById("sidebar-container").innerHTML = data;
-
-      // Highlight current project in sidebar
-      const page = window.location.pathname.split("/").pop().split(".")[0];
-      const activeLink = document.getElementById(`link-${page}`);
-      if (activeLink) {
-        activeLink.classList.add("active");
-      }
-    });
-</script>
-<!-- <script>
-  const scrollBtn = document.getElementById('scrollTop');
-  window.addEventListener('scroll', () => {
-    scrollBtn.classList.toggle('show', window.scrollY > 100);
-  });
-</script> -->
+  </script>
 </body>
 </html>

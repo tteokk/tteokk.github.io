@@ -2,73 +2,88 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Capstone Project: ENV-ISION</title>
 
-  <!-- Modular Styles -->
   <link rel="stylesheet" href="../styles/nav-styles.css" />
   <link rel="stylesheet" href="../styles/footer-styles.css" />
   <link rel="stylesheet" href="../styles/project-styles.css" />
+  <link rel="icon" type="image/png" href="../etc/heart.png" />
 </head>
 
-<body>
-  <!-- Scroll-to-top button -->
-  <a class="scroll-top" href="#top" id="scrollTop" title="Back to top">↑</a>
+<body id="top">
+  <button
+    type="button"
+    class="scroll-top"
+    id="scrollTop"
+    title="Back to top"
+    aria-label="Back to top"
+  >
+    ↑
+  </button>
 
-  <!-- Modular Components -->
-  <!-- <div id="nav-container"></div> -->
-  <!-- <div id="sidebar-container"></div> -->
-
-  <nav>
-    <div class="logo">
-      <a href="/index.html">
-        <img src="../etc/etc-white.png" alt="Logo" />
-      </a>
-    </div>
-    <div>
-      <a href="/index.html#projects">projects</a>
-      <a href="/index.html#experience">co-op experience</a>
-      <a href="/index.html#about">about me</a>
-      <a href="../2025 resume controls.pdf" target="_blank">resume</a>
+  <nav class="site-nav" aria-label="Main navigation">
+    <div class="nav-inner">
+      <div class="logo">
+        <a href="../index.html" aria-label="Home">
+          <img src="../etc/etc-white.png" alt="e's time capsule logo" />
+        </a>
+      </div>
+      <div class="nav-links">
+        <a href="../index.html#projects">projects</a>
+        <a href="../index.html#experience">co-op experience</a>
+        <a href="../index.html#about">about me</a>
+        <a href="../index.html#contact">contact</a>
+        <a
+          class="nav-resume"
+          href="../2025 Resume - Test Integration.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          resume
+        </a>
+      </div>
     </div>
   </nav>
 
-  <!-- Main Content -->
-  <div class="content">
+  <main class="content">
     <div class="breadcrumb">
-      <a href="/index.html#projects">← Back to Projects</a>
+      <a href="../index.html#projects">← Back to Projects</a>
     </div>
 
-    <h1>Capstone Project: ENV-ISION</h1>
-    <p><strong>ENV-ISION</strong> is an autonomous boat trailering system designed to streamline the docking process. With a press of a button, the boat moves into position, drives onto a trailer, and securely latches—all without human intervention. Built with the support of <strong>ENVGO</strong>, this project prioritizes convenience, safety, and autonomy.</p>
+    <header class="project-header">
+      <span class="project-category">Capstone · Embedded &amp; Controls</span>
+      <h1>ENV-ISION: Autonomous Boat Trailering</h1>
+      <p class="project-summary">
+        <strong>ENV-ISION</strong> is an autonomous boat trailering system designed to streamline the docking process. With the press of a button, the boat moves into position, drives onto a trailer, and securely latches—all without human intervention. Built with the support of <strong>ENVGO</strong>, this project prioritizes convenience, safety, and autonomy.
+      </p>
+    </header>
 
-    <img src="images/capstone/symposium poster.png" alt="ENV-ISION Poster" style="width: 100%; border-radius: 8px; margin: 2em 0;" />
+    <img
+      src="images/capstone/trailer+boat.JPG"
+      alt="ENV-ISION autonomous boat and trailer prototype"
+      class="main-image"
+    />
 
-    <h2>Team & Concept</h2>
+    <h2>🤝 Team &amp; Concept</h2>
     <ul>
-      <li>Designed by 5 Mechatronics students (Mechanical, Electrical, Embedded, Controls)</li>
-      <li>Single-person autonomous trailering (vs typical 2-person manual process)</li>
-      <li>Camera detects trailer target → computes pose → feeds controller to drive thrusters</li>
+      <li>Designed by 5 Mechatronics Engineering students spanning Mechanical, Electrical, Embedded, and Controls.</li>
+      <li>Enables single-person autonomous trailering compared to a typical two-person manual process.</li>
+      <li>Onboard camera detects the trailer target → computes relative pose → feeds controller to drive thrusters.</li>
     </ul>
 
-    <h2>Breakdown by Discipline</h2>
-
-    <h3>🛠️ Mechanical</h3>
-    <p>Designed the waterproof chassis, latch, and thruster layout. CAD in SolidWorks, fabricated in acrylic & aluminum.</p>
-
-    <h3>🔌 Electrical</h3>
-    <p>Managed LiPo battery system, ESC setup, fusing, and waterproof electronics integration. Designed wiring schematics and distribution boards.</p>
+    <h2>🔧 Breakdown by Discipline</h2>
 
     <div class="highlight-box">
       <h3>💻 Embedded Systems (My Focus)</h3>
       <ul>
         <li>Established fast, reliable UART communication between Raspberry Pi and Arduino microcontrollers.</li>
-        <li>Processed AprilTag vision data using OpenCV, with camera calibration and pose frame transformations.</li>
-        <li>Designed a robust data packet protocol for motor PWM signals, including delimiter-based error handling and handshake synchronization.</li>
-        <li>Optimized camera processing by disabling live video feed and tuning resolution for real-time performance.</li>
+        <li>Processed AprilTag vision data using OpenCV, including camera calibration and pose frame transformations.</li>
+        <li>Designed a robust data packet protocol for motor PWM signals with delimiter-based error handling and handshake synchronization.</li>
+        <li>Optimized camera processing by disabling the live video feed and tuning resolution for real-time performance.</li>
         <li>Implemented Butterworth filters to reduce pose data noise and stabilize motor control.</li>
         <li>Tuned PID controllers for heading (θ) and forward movement (y-axis) using filtered vision data.</li>
-        <li>Tested and debugged embedded systems under real-world disturbances (wind, water currents).</li>
+        <li>Tested and debugged embedded systems under real-world disturbances including wind and water currents.</li>
       </ul>
     </div>
 
@@ -77,84 +92,88 @@
     <ul>
       <li>Created a dynamic trajectory planner to generate time-dependent position targets for x, y, and θ (heading) during trailering.</li>
       <li>Designed a feed-forward controller to compute required accelerations based on target trajectories and boat dynamics.</li>
-      <li>Implemented 3 PID controllers (x, y, θ) tuned independently to minimize steady-state error and stabilize approach under real-world disturbances.</li>
+      <li>Implemented three PID controllers (x, y, θ) tuned independently to minimize steady-state error and stabilize approach under real-world disturbances.</li>
       <li>Applied Butterworth low-pass filters to AprilTag vision data to remove high-frequency noise while preserving critical motion signals.</li>
-      <li>Prioritized tuning for θ (heading) first, then y (forward), then x (lateral), ensuring smooth correction without oscillations.</li>
+      <li>Prioritized tuning for θ (heading) first, then y (forward), then x (lateral) for smooth correction without oscillations.</li>
       <li>Validated final control performance achieving ±0 cm error in y-position, ±5 cm error in x-position, and ±3° orientation error during testing.</li>
     </ul>
 
-    <!-- <h2>System Diagrams</h2>
-    <img src="capstone/algorithm-flowchart-boat.png" alt="Boat Algorithm Flowchart" style="width: 100%; border-radius: 8px; margin: 1em 0;">
-    <img src="capstone/block-diagram-boat.png" alt="Block Diagram" style="width: 100%; border-radius: 8px; margin-bottom: 1em;"> -->
+    <h3>🛠️ Mechanical</h3>
+    <p>Designed the waterproof chassis, latching mechanism, and thruster layout. Modeled in SolidWorks and fabricated in acrylic and aluminum.</p>
 
-    <h2>Simulation Results</h2>
+    <h3>🔌 Electrical</h3>
+    <p>Managed the LiPo battery system, ESC setup, fusing, and waterproof electronics integration, including wiring schematics and distribution boards.</p>
+
+    <h2>📊 Simulation &amp; Test Results</h2>
+    <div class="results-grid">
+      <div class="result-stat">
+        <strong>🚤 &lt; 15 s</strong>
+        <span>Total trailering time</span>
+      </div>
+      <div class="result-stat">
+        <strong>🌀 ±12°</strong>
+        <span>Initial angle offset corrected</span>
+      </div>
+      <div class="result-stat">
+        <strong>🧪 ±0 cm / ±5 cm</strong>
+        <span>Final Y / X position error</span>
+      </div>
+      <div class="result-stat">
+        <strong>🎯 ±3°</strong>
+        <span>Final heading orientation error</span>
+      </div>
+    </div>
+
     <ul>
-      <li>Simulated 5N crosswind disturbance successfully compensated with PID control.</li>
-      <li>Steady-state position error ≈ 0, with realistic trajectories under dynamic system modeling.</li>
-    </ul>
-    <!-- <img src="capstone/simulation-trajectory.png" alt="Simulated Trajectory" style="width: 100%; border-radius: 8px; margin-bottom: 1em;"> -->
-
-    <h2>Test Results</h2>
-    <ul>
-      <li>🚤 <strong>Trailering time:</strong> &lt;15 seconds</li>
-      <li>🌀 <strong>Angle correction:</strong> ±12° initial offset</li>
-      <li>🧪 <strong>Accuracy:</strong> Y error ±0 cm, X error ±5 cm, θ error ±3°</li>
-      <li>✅ Contact points successfully confirmed at latching mechanism</li>
+      <li>🌊 Simulated a 5 N crosswind disturbance, successfully compensated with PID control and near-zero steady-state error.</li>
+      <li>✅ Confirmed reliable contact points at the latching mechanism during physical water tests.</li>
     </ul>
 
-    <!-- <h2>Demo Video</h2>
-    <video controls width="100%">
-      <source src="capstone/hmm pt2.mp4" type="video/mp4">
-      Your browser does not support the video tag.
-    </video> -->
+    <h2>🖼️ Symposium Poster</h2>
+    <img
+      src="images/capstone/symposium poster.png"
+      alt="ENV-ISION Mechatronics Design Symposium Poster"
+      class="main-image"
+      loading="lazy"
+    />
 
-    <!-- <h2>Gallery</h2>
-    <div style="display: flex; gap: 1em; flex-wrap: wrap;">
-      <img src="../images/capstone1.jpg" alt="Prototype side view" style="width: 48%; border-radius: 8px;" />
-      <img src="../images/capstone2.jpg" alt="Team testing view" style="width: 48%; border-radius: 8px;" />
-    </div> -->
-  </div>
+    <nav class="project-pager" aria-label="Project navigation">
+      <a href="../index.html#projects">← All Projects</a>
+      <a href="mte380.html">Next: Autonomous Line Following Robot →</a>
+    </nav>
+  </main>
 
-  <!-- <div id="footer-container"></div> -->
-
-  <div style="text-align: center; padding: 1em 1em 1em; background-color: #0d0f14; color: white;">
-    © 2025 elixshim
-  </div>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-socials">
+        <a href="https://github.com/tteokk" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.04 11.04 0 0 1 5.78 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z" />
+          </svg>
+        </a>
+        <a href="https://linkedin.com/in/elizabeth-shim" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4.98 3.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM3 9h4v12H3V9zm7 0h3.83v1.64h.05c.53-1.01 1.84-2.08 3.79-2.08 4.05 0 4.8 2.67 4.8 6.13V21h-4v-5.58c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94V21h-4V9z" />
+          </svg>
+        </a>
+        <a href="mailto:elizabethshim02@gmail.com" aria-label="Email Elizabeth Shim">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z" />
+          </svg>
+        </a>
+      </div>
+      <p class="footer-copy">© 2026 elixshim</p>
+    </div>
+  </footer>
 
   <script>
-    // Scroll-to-top visibility
-    const scrollBtn = document.getElementById('scrollTop');
-    window.addEventListener('scroll', () => {
-      scrollBtn.classList.toggle('show', window.scrollY > 100);
+    const scrollBtn = document.getElementById("scrollTop");
+    window.addEventListener("scroll", () => {
+      scrollBtn.classList.toggle("show", window.scrollY > 200);
+    }, { passive: true });
+    scrollBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
     });
-
-    // Load navbar
-    fetch("../reusable/nav.html")
-      .then(res => res.text())
-      .then(data => {
-        document.getElementById("nav-container").innerHTML = data;
-      });
-
-    // Load footer
-    fetch("../reusable/footer.html")
-      .then(res => res.text())
-      .then(data => {
-        document.getElementById("footer-container").innerHTML = data;
-      });
-
-    // Load project sidebar
-    fetch("project-sidebar.html")
-      .then(res => res.text())
-      .then(data => {
-        document.getElementById("sidebar-container").innerHTML = data;
-
-        // Highlight current project in sidebar
-        const page = window.location.pathname.split("/").pop().split(".")[0];
-        const activeLink = document.getElementById(`link-${page}`);
-        if (activeLink) {
-          activeLink.classList.add("active");
-        }
-      });
   </script>
 </body>
 </html>
